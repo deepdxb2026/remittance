@@ -61,8 +61,39 @@ export default function HomePage(){
     </div>
    </div>
   </section>
-  <section className="destinations" id="destinations"><div className="eyebrow">SEND FROM THE UAE</div><h2>Support loved ones across borders</h2><p>Planned destination corridors for Remit Transfer.</p><div className="country-grid">{corridors.map(c=><div className="country-chip" key={c.country}><span>{c.flag}</span><b>{c.country}</b><ArrowRight size={14}/></div>)}</div></section>
-  <section className="how-section" id="how"><div className="eyebrow">HOW IT WORKS</div><h2>A clear journey from deposit to delivery</h2><div className="steps"><div><span>01</span><h3>Deposit to company account</h3><p>Customer sends AED to the designated company bank account and submits the payment reference.</p></div><div><span>02</span><h3>Verify and hold</h3><p>Team confirms deposits before wallet credit. Transfer requests place customer funds on hold pending review.</p></div><div><span>03</span><h3>Approve and pay out</h3><p>Approved transfers move to the internal pool ledger and are paid through the authorized payout network.</p></div></div></section>
+<section className="destinations" id="destinations">
+  <div className="eyebrow">SEND FROM THE UAE</div>
+  <h2>Support loved ones across borders</h2>
+  <p>Planned destination corridors for Remit Transfer.</p>
+  <div className="country-grid">
+    {corridors.map(c => (
+      <div className="country-chip" key={c.country}>
+        <img
+          src={`https://flagcdn.com/w80/${({
+            India: 'in',
+            Pakistan: 'pk',
+            Nepal: 'np',
+            China: 'cn',
+            Bangladesh: 'bd',
+            'Sri Lanka': 'lk',
+            Vietnam: 'vn',
+            Thailand: 'th',
+            Malaysia: 'my',
+            Uganda: 'ug',
+            'South Africa': 'za',
+            Ghana: 'gh',
+            Kenya: 'ke',
+          } as Record<string, string>)[c.country]}.png`}
+          alt={`${c.country} flag`}
+          className="country-flag"
+        />
+        <b>{c.country}</b>
+        <ArrowRight size={14}/>
+      </div>
+    ))}
+  </div>
+</section> 
+   <section className="how-section" id="how"><div className="eyebrow">HOW IT WORKS</div><h2>A clear journey from deposit to delivery</h2><div className="steps"><div><span>01</span><h3>Deposit to company account</h3><p>Customer sends AED to the designated company bank account and submits the payment reference.</p></div><div><span>02</span><h3>Verify and hold</h3><p>Team confirms deposits before wallet credit. Transfer requests place customer funds on hold pending review.</p></div><div><span>03</span><h3>Approve and pay out</h3><p>Approved transfers move to the internal pool ledger and are paid through the authorized payout network.</p></div></div></section>
   <footer id="support"><div className="footer-brand"><span className="brand-mark">R</span><b>Remit Transfer</b></div><p>International money transfer from the UAE.</p><div className="footer-bottom"><span>© 2026 Remit Transfer. All rights reserved.</span><span>Terms · Privacy · Help & support</span></div></footer>
   {toast&&<div className="toast"><BadgeCheck size={17}/>{toast}<button onClick={()=>setToast('')}><X size={14}/></button></div>}
  </main>
